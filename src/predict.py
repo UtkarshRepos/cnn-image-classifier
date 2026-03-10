@@ -36,7 +36,7 @@ class CNN(nn.Module):
 
 # Load trained model
 model = CNN()
-model.load_state_dict(torch.load("cnn_model.pth", map_location=torch.device("cpu")))
+model.load_state_dict(torch.load("model/cnn_model.pth", map_location=torch.device("cpu")))
 model.eval()
 
 # Define class names (update if your dataset is different)
