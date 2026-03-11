@@ -1,3 +1,19 @@
+---
+title: NeuVision AI - CNN Image Classification
+emoji: 🚀
+colorFrom: blue
+colorTo: purple
+sdk: docker
+app_port: 8501
+tags:
+  - streamlit
+  - deep-learning
+  - computer-vision
+  - pytorch
+pinned: false
+short_description: Interactive portfolio for a CNN Image Classifier
+---
+
 # NeuVision AI - CNN Image Classifier Dashboard
 
 A production-level AI web application designed and built to serve as an interactive portfolio for showcasing Convolutional Neural Networks (CNN).
@@ -14,10 +30,11 @@ A production-level AI web application designed and built to serve as an interact
 
 ```
 project/
-├── app.py               # Main Streamlit web application
+├── streamlit_app.py     # Main Streamlit web application
 ├── model_loader.py      # Module for PyTorch loading & model definition
 ├── utils.py             # Image preprocessing and confidence extraction
 ├── requirements.txt     # Python dependencies
+├── Dockerfile           # Docker deployment configuration
 ├── README.md            # Documentation
 └── model/
     └── cnn_model.pth    # Trained CNN weights
@@ -51,51 +68,27 @@ pip install -r requirements.txt
 4. Run the Streamlit Application:
 
 ```bash
-streamlit run app.py
+streamlit run streamlit_app.py
 ```
 
 ## Cloud Deployment Guide
 
-### Option 1: Streamlit Cloud (Easiest)
+### Hugging Face Spaces (Docker)
+
+This repository is pre-configured to automatically deploy to Hugging Face Spaces using Docker.
+
+1. Go to [Hugging Face Spaces](https://huggingface.co/spaces) and create a new Space.
+2. Select **Docker** as the Space SDK.
+3. Push the entire content of this repository (including `Dockerfile`, `streamlit_app.py`, `model_loader.py`, `utils.py`, `requirements.txt`, and the `model/` folder) to the Hugging Face remote repository.
+4. The space will automatically build the Docker image and launch the app on port 8501.
+
+### Streamlit Cloud
 
 1. Push this repository to GitHub.
 2. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/).
 3. Click **"New App"**.
-4. Select the repository, branch, and set `app.py` as the main file path.
+4. Select the repository, branch, and set `streamlit_app.py` as the main file path.
 5. Click **"Deploy"**.
-
-### Option 2: Hugging Face Spaces
-
-1. Go to [Hugging Face Spaces](https://huggingface.co/spaces) and create a new Space.
-2. Select **Streamlit** as the space SDK.
-3. Upload `app.py`, `model_loader.py`, `utils.py`, `requirements.txt`, and the `model/` folder.
-4. The space will automatically install requirements and launch the app.
-
-### Option 3: Docker Deployment
-
-Create a `Dockerfile` in the root:
-
-```dockerfile
-FROM python:3.9-slim
-
-WORKDIR /app
-
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
-COPY . .
-
-EXPOSE 8501
-
-ENTRYPOINT ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0"]
-```
-
-Build and run:
-
-```bash
-docker build -t neuvision-ai .
-docker run -p 8501:8501 neuvision-ai
-```
 
 ## Optimization Note
 
