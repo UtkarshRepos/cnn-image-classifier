@@ -2,16 +2,22 @@ import torch
 import torch.nn as nn
 import streamlit as st
 import os
+import torch.nn.functional as F
+
+# --------------------------
+# Define number of classes
+# --------------------------
+num_classes = 10  # <-- Replace with your actual number of output classes
 
 class CNNModel(nn.Module):
-    def __init__(self):
+    def __init__(self, num_classes=num_classes):
         super(CNNModel, self).__init__()
-        # Example architecture — replace with your actual CNN
+        # Example CNN architecture (replace with your trained model layers)
         self.conv1 = nn.Conv2d(3, 16, kernel_size=3, stride=1, padding=1)
         self.pool = nn.MaxPool2d(2, 2)
         self.conv2 = nn.Conv2d(16, 32, kernel_size=3, stride=1, padding=1)
-        self.fc1 = nn.Linear(32*64*64, 128)  # adjust based on input size
-        self.fc2 = nn.Linear(128, num_classes)  # num_classes = number of output classes
+        self.fc1 = nn.Linear(32*64*64, 128)  # adjust based on input image size
+        self.fc2 = nn.Linear(128, num_classes)
 
     def forward(self, x):
         x = self.pool(F.relu(self.conv1(x)))
