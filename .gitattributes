@@ -33,5 +33,5 @@ saved_model/**/* filter=lfs diff=lfs merge=lfs -text
 *.zst filter=lfs diff=lfs merge=lfs -text
 *tfevents* filter=lfs diff=lfs merge=lfs -text
 
-# Keep the demo model in normal Git (small file, avoids git-lfs requirement on some deploy targets)
-model/*.pth -filter -diff -merge text
+# Keep the demo model in normal Git as a binary blob (no text conversion, no git-lfs requirement)
+model/*.pth -filter -diff -merge -text
